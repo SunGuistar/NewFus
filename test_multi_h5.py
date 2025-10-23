@@ -127,7 +127,47 @@ fd_name_save = 'results'
 folders = [f for f in os.listdir(os.getcwd()+'/'+test_folders) 
            if (f.startswith('Train_') or f.startswith('Test_')) 
            and not os.path.isfile(os.path.join(os.getcwd()+'/'+test_folders, f))]
+
+# 添加过滤逻辑
+if opt.testID:
+    print(f"只测试以 {opt.testID} 结尾的文件夹")
+    folders = [f for f in folders if f.endswith(opt.testID)]
+else:
+    # 如果没有指定testID，则只测试结尾ID最大的那个训练文件夹
+    if folders:
+        # 提取所有文件夹的结尾ID并找到最大的
+        train_folders = [f for f in folders if f.startswith('Train_')]
+        if train_folders:
+            # 提取ID（假设格式为 Train_xxx_xxx_xxx_ID）
+            folder_ids = []
+            for folder in train_folders:
+                parts = folder.split('_')
+                if len(parts) >= 2:
+                    try:
+                        folder_id = parts[-1]  # 最后一个部分作为ID
+                        folder_ids.append((folder_id, folder))
+                    except:
+                        continue
+            
+            if folder_ids:
+                # 按ID排序，取最大的
+                folder_ids.sort(key=lambda x: x[0], reverse=True)
+                max_id = folder_ids[0][0]
+                folders = [f for f in train_folders if f.endswith(max_id)]
+                print(f"没有指定testID，自动选择ID最大的训练文件夹: {max_id}")
+                print(f"将测试文件夹: {folders}")
+            else:
+                print("未找到有效的训练文件夹")
+                folders = []
+        else:
+            print("未找到Train_开头的文件夹")
+            folders = []
+
 folders = sorted(folders, reverse=True)  # 按名称倒序排列，最新的在前面
+
+print(f"找到 {len(folders)} 个符合条件的文件夹:")
+for folder in folders:
+    print(f"  - {folder}")
 
 
 # csv file - 不再创建results文件夹，直接使用新格式文件夹
