@@ -14,7 +14,7 @@ class BaseOptions():
         self.parser.add_argument('--RESAMPLE_FACTOR', type=int,default=4,help='resize of the original image')
         self.parser.add_argument('--config', type=str,default='config/config_ete.json',help='config file')
         self.parser.add_argument('--SAVE_PATH', type=str, default='results',help='foldername of saving path')
-        self.parser.add_argument('--DATA_PATH', type=str, default='/root/autodl-tmp/oldFUS/data2024', help='foldername of saving path')
+        self.parser.add_argument('--DATA_PATH', type=str, default='/root/autodl-tmp/oldFUS/data2025', help='foldername of saving path')
         self.parser.add_argument('--testID', type=str, default=None, help='test specific training results by suffix (e.g., 10162028)')
 
         self.initialized = True
